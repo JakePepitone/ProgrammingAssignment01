@@ -31,9 +31,19 @@ public class SoftwareTicket extends Ticket {
     public int urgencyScore() {
         // TODO #3
         int score = getPriority() * 10 + getDaysOpen();
-        score += (securityIssue ? 25 : 0);
-        score += (affectsLogin ? 15 : 0);
-        score += (system.equalsIgnoreCase("VPN") ? 8 : 0);
+
+        if (securityIssue) {
+            score += 25;
+        }
+
+        if (affectsLogin) {
+            score += 15;
+        }
+
+        if (system.equalsIgnoreCase("VPN")) {
+            score += 8;
+        }
+
         return score;
     }
 }

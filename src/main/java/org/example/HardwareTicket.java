@@ -31,9 +31,21 @@ public class HardwareTicket extends Ticket {
     public int urgencyScore() {
         // TODO #2
         int score = getPriority() * 10 + getDaysOpen() * 2;
-        score += (labCritical ? 20 : 0);
-        score += Math.min(affectedUsers, 30);
-        score += (deviceType.equalsIgnoreCase("Printer") ? 5 : 0);
+
+        if (labCritical) {
+            score += 20;
+        }
+
+        if (affectedUsers > 30) {
+            score += 30;
+        } else {
+            score += affectedUsers;
+        }
+
+        if (deviceType.equalsIgnoreCase("Printer")) {
+            score += 5;
+        }
+
         return score;
     }
 }
